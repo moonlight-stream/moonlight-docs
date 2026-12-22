@@ -11,6 +11,7 @@ Look at the troubleshooting steps for each of the following issues:
 * [Video is choppy or laggy](https://github.com/moonlight-stream/moonlight-docs/wiki/Troubleshooting#video-is-choppy-or-laggy)
 * [No video (black screen)](https://github.com/moonlight-stream/moonlight-docs/wiki/Troubleshooting#no-video-black-screen)
 * [Missing mouse cursor](https://github.com/moonlight-stream/moonlight-docs/wiki/Troubleshooting#missing-mouse-cursor)
+* [Mouse lags on macOS while holding a modifier key](https://github.com/moonlight-stream/moonlight-docs/wiki/Troubleshooting#mouse-lags-on-macos-while-holding-a-modifier-key)
 * [Video only displays in the top left corner of the stream](https://github.com/moonlight-stream/moonlight-docs/wiki/Troubleshooting#video-only-displays-in-the-top-left-corner-of-the-stream)
 * [Known application compatibility issues](https://github.com/moonlight-stream/moonlight-docs/wiki/Troubleshooting#known-application-compatibility-issues)
 * [Pairing dialog won't show up on PC](https://github.com/moonlight-stream/moonlight-docs/wiki/Troubleshooting#pairing-dialog-wont-show-up-on-pc)
@@ -75,6 +76,13 @@ Look at the troubleshooting steps for each of the following issues:
 * If unable to physically connect a mouse, enable Mouse Keys on the host gaming PC to force Windows to display a mouse cursor.
     * If you just type "Mouse key" into the Start Menu search dialog, it should take you to the correct settings page.
 * Ask for help on our [Discord server](https://moonlight-stream.org/discord)
+
+### Mouse lags on macOS while holding a modifier key
+* If the mouse slows down or stops tracking while you hold Shift, Control, Option or Command on a Mac client, and keeps lagging for a few seconds after you let go, a likely cause is Siri on the Mac, not Moonlight.
+    * Siri watches the keyboard for its keyboard shortcut. On some Macs this falls seconds behind, and macOS holds back all mouse input while it waits, including the input Moonlight sends to the host.
+* To check: with no stream running, hold Shift and move the mouse quickly on the Mac desktop. If it lags there too, the problem is on the Mac.
+* To fix: turn Siri off in System Settings > Apple Intelligence & Siri. Siri's keyboard shortcut cannot be turned off on its own.
+* This has been reported to Apple as FB26085264. Details, measurements and a script that lists slow input hooks on a Mac: [macOS mouse lag caused by Siri](https://github.com/shaunchokshi/Sunshine/blob/master/docs/macos_siri_input_lag.md)
 
 ### Video only displays in the top left corner of the stream
 * Use the NVIDIA Control Panel to set your desired display resolution, not Windows Display Settings
